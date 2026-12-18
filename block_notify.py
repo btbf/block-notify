@@ -50,7 +50,10 @@ prometheus_port = config['NOTIFY_SETTINGS']['prometheus_port']
 with open(node_config) as fn:
     nodeconfig = json.load(fn)
 
-trace_node_name = nodeconfig['TraceOptionNodeName']
+if 'Configuration' in nodeconfig:
+    trace_node_name = nodeconfig['Configuration']['HermodTracing']['TraceOptionNodeName']
+else:
+    trace_node_name = nodeconfig['TraceOptionNodeName']
 prometheus_url = f'http://127.0.0.1:{prometheus_port}/{trace_node_name}'
 
 guild_db_name = "blocklog.db"
